@@ -1,0 +1,43 @@
+<app-toast></app-toast>
+
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-content">
+      <h1>Event Hub</h1>
+      <div class="connection-status" [ngClass]="getConnectionClass()">
+        <span class="status-indicator"></span>
+        {{ getConnectionStatus() }}
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="content-grid">
+      <aside class="form-column">
+        <app-event-form (submitEvent)="onSubmitEvent($event)"></app-event-form>
+      </aside>
+
+      <section class="table-column">
+        <app-filter-bar
+          [currentFilter]="currentFilter"
+          (filterChange)="onFilterChange($event)"
+          (clearFilters)="onClearFilters()">
+        </app-filter-bar>
+
+        <app-events-table
+          [events]="events"
+          [isLoading]="isLoading"
+          [total]="total"
+          [page]="page"
+          [pageSize]="pageSize"
+          [totalPages]="totalPages"
+          [sortBy]="currentFilter.sortBy || 'createdAt'"
+          [sortDirection]="currentFilter.sortDirection || 'desc'"
+          (pageChange)="onPageChange($event)"
+          (pageSizeChange)="onPageSizeChange($event)"
+          (sortChange)="onSortChange($event)">
+        </app-events-table>
+      </section>
+    </div>
+  </main>
+</div>

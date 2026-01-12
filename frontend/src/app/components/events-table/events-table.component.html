@@ -1,0 +1,104 @@
+<div class="events-table-container">
+  <div class="table-header">
+    <h2>Events</h2>
+    <div class="table-info">
+      <span>Total: {{ total }} events</span>
+      <div class="page-size-select">
+        <label>Show:</label>
+        <select [value]="pageSize" (change)="onPageSizeChange($event)">
+          <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State with Skeleton -->
+  <div *ngIf="isLoading" class="loading-skeleton">
+    <table class="events-table skeleton-table">
+      <thead>
+        <tr>
+          <th>User ID</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+    </table>
+    <app-skeleton [rowCount]="5"></app-skeleton>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && events.length === 0" class="empty-state">
+    <p>No events found</p>
+    <span>Submit an event using the form or adjust your filters</span>
+  </div>
+
+  <!-- Table -->
+  <table *ngIf="!isLoading && events.length > 0" class="events-table">
+    <thead>
+      <tr>
+        <th class="sortable" (click)="onSort('userId')">
+          User ID <span class="sort-icon">{{ getSortIcon('userId') }}</span>
+        </th>
+        <th class="sortable" (click)="onSort('type')">
+          Type <span class="sort-icon">{{ getSortIcon('type') }}</span>
+        </th>
+        <th>Description</th>
+        <th class="sortable" (click)="onSort('createdAt')">
+          Created At <span class="sort-icon">{{ getSortIcon('createdAt') }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let event of events" class="event-row">
+        <td class="user-id">{{ event.userId }}</td>
+        <td>
+          <span class="event-type" [ngClass]="getEventTypeClass(event.type)">
+            {{ event.type }}
+          </span>
+        </td>
+        <td class="description">{{ event.description }}</td>
+        <td class="created-at">{{ formatDate(event.createdAt) }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  <div *ngIf="showPagination" class="pagination">
+    <button 
+      class="page-btn" 
+      (click)="onPageChange(1)" 
+      [disabled]="page === 1">
+      ««
+    </button>
+    <button 
+      class="page-btn" 
+      (click)="onPageChange(page - 1)" 
+      [disabled]="page === 1">
+      «
+    </button>
+    
+    <button 
+      *ngFor="let p of pageNumbers"
+      class="page-btn"
+      [class.active]="p === page"
+      (click)="onPageChange(p)">
+      {{ p }}
+    </button>
+    
+    <button 
+      class="page-btn" 
+      (click)="onPageChange(page + 1)" 
+      [disabled]="page === totalPages">
+      »
+    </button>
+    <button 
+      class="page-btn" 
+      (click)="onPageChange(totalPages)" 
+      [disabled]="page === totalPages">
+      »»
+    </button>
+    
+    <span class="page-info">Page {{ page }} of {{ totalPages }}</span>
+  </div>
+</div>

@@ -1,0 +1,309 @@
+.events-table-container {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.table-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #333;
+}
+
+.table-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  color: #666;
+}
+
+.page-size-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-size-select select {
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  color: #666;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #f0f0f0;
+  border-top-color: #4a90d9;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px;
+  color: #666;
+}
+
+.empty-state p {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.empty-state span {
+  font-size: 14px;
+  color: #999;
+}
+
+.events-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.events-table th {
+  text-align: left;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  font-weight: 600;
+  color: #555;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #eee;
+}
+
+.events-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.events-table th.sortable:hover {
+  background: #e9ecef;
+}
+
+.sort-icon {
+  margin-left: 4px;
+  font-size: 12px;
+  color: #888;
+}
+
+.events-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.event-row:hover {
+  background: #f8f9fa;
+}
+
+.user-id {
+  font-family: monospace;
+  font-weight: 500;
+}
+
+.event-type {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.type-pageview {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.type-click {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.type-purchase {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.description {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.created-at {
+  color: #666;
+  white-space: nowrap;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border-top: 1px solid #eee;
+}
+
+.page-btn {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.page-btn:hover:not(:disabled):not(.active) {
+  background: #f0f0f0;
+}
+
+.page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-btn.active {
+  background: #4a90d9;
+  color: white;
+  border-color: #4a90d9;
+}
+
+.page-info {
+  margin-left: 16px;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Loading Skeleton */
+.loading-skeleton {
+  animation: fadeIn 0.3s ease;
+}
+
+.skeleton-table {
+  margin-bottom: 0;
+}
+
+/* Mobile-first Responsive Design */
+@media (max-width: 768px) {
+  .table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .table-info {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .events-table {
+    display: block;
+    overflow-x: auto;
+  }
+  
+  .events-table th,
+  .events-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  
+  .description {
+    max-width: 200px;
+  }
+  
+  .pagination {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  
+  .page-btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .events-table-container {
+    border-radius: 0;
+    margin: 0 -16px;
+  }
+  
+  .table-header {
+    padding: 12px 16px;
+  }
+  
+  .table-header h2 {
+    font-size: 1.1rem;
+  }
+  
+  .events-table th,
+  .events-table td {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  
+  .description {
+    max-width: 120px;
+  }
+  
+  .event-type {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+  
+  .empty-state {
+    padding: 32px 16px;
+  }
+  
+  .empty-state p {
+    font-size: 16px;
+  }
+}
+
+/* Row animation for new events */
+.event-row {
+  animation: slideInRow 0.3s ease-out;
+}
+
+@keyframes slideInRow {
+  from {
+    opacity: 0;
+    background-color: rgba(74, 144, 217, 0.1);
+  }
+  to {
+    opacity: 1;
+    background-color: transparent;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,62 @@
+<div class="event-form-container">
+  <h2>Submit New Event</h2>
+  
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+    <!-- User ID -->
+    <div class="form-group">
+      <label for="userId">User ID</label>
+      <input 
+        type="text" 
+        id="userId" 
+        formControlName="userId"
+        placeholder="Enter user ID (e.g., user123)"
+        [class.invalid]="userId?.invalid && userId?.touched">
+      <div class="error-message" *ngIf="userId?.invalid && userId?.touched">
+        <span *ngIf="userId?.errors?.['required']">User ID is required</span>
+        <span *ngIf="userId?.errors?.['maxlength']">User ID cannot exceed 256 characters</span>
+      </div>
+    </div>
+
+    <!-- Event Type -->
+    <div class="form-group">
+      <label for="type">Event Type</label>
+      <select id="type" formControlName="type">
+        <option *ngFor="let eventType of eventTypes" [value]="eventType">
+          {{ eventType }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea 
+        id="description" 
+        formControlName="description"
+        rows="3"
+        placeholder="Describe the event (e.g., Clicked checkout button)"
+        [class.invalid]="description?.invalid && description?.touched">
+      </textarea>
+      <div class="error-message" *ngIf="description?.invalid && description?.touched">
+        <span *ngIf="description?.errors?.['required']">Description is required</span>
+        <span *ngIf="description?.errors?.['maxlength']">Description cannot exceed 1024 characters</span>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" [disabled]="eventForm.invalid || isSubmitting" class="submit-btn">
+      <span *ngIf="!isSubmitting">Submit Event</span>
+      <span *ngIf="isSubmitting">Submitting...</span>
+    </button>
+  </form>
+</div>

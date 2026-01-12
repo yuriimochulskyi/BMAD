@@ -1,0 +1,46 @@
+<div class="filter-bar">
+  <div class="filter-group">
+    <label for="userId">User ID</label>
+    <input 
+      type="text" 
+      id="userId" 
+      [(ngModel)]="userId"
+      (ngModelChange)="onFilterChange()"
+      placeholder="Filter by user ID">
+  </div>
+
+  <div class="filter-group">
+    <label for="type">Event Type</label>
+    <select id="type" [(ngModel)]="selectedType" (ngModelChange)="onFilterChange()">
+      <option value="">All Types</option>
+      <option value="PageView">PageView</option>
+      <option value="Click">Click</option>
+      <option value="Purchase">Purchase</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label for="dateFrom">From</label>
+    <input 
+      type="datetime-local" 
+      id="dateFrom" 
+      [(ngModel)]="dateFrom"
+      (ngModelChange)="onFilterChange()">
+  </div>
+
+  <div class="filter-group">
+    <label for="dateTo">To</label>
+    <input 
+      type="datetime-local" 
+      id="dateTo" 
+      [(ngModel)]="dateTo"
+      (ngModelChange)="onFilterChange()">
+  </div>
+
+  <button 
+    class="clear-btn" 
+    (click)="onClearFilters()"
+    [disabled]="!hasActiveFilters()">
+    Clear Filters
+  </button>
+</div>

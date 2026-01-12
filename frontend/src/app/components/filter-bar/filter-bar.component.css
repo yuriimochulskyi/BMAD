@@ -1,0 +1,105 @@
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  padding: 16px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 16px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+.filter-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.filter-group input,
+.filter-group select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+  outline: none;
+  border-color: #4a90d9;
+}
+
+.clear-btn {
+  padding: 8px 16px;
+  background: #f0f0f0;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  height: 38px;
+}
+
+.clear-btn:hover:not(:disabled) {
+  background: #e0e0e0;
+}
+
+.clear-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .filter-bar {
+    padding: 12px;
+    gap: 12px;
+  }
+  
+  .filter-group {
+    flex: 1 1 calc(50% - 6px);
+    min-width: 120px;
+  }
+  
+  .filter-group input,
+  .filter-group select {
+    padding: 10px 12px;
+  }
+  
+  .clear-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .filter-bar {
+    border-radius: 0;
+    margin: 0 -12px 12px;
+    padding: 12px;
+  }
+  
+  .filter-group {
+    flex: 1 1 100%;
+  }
+  
+  .filter-group label {
+    font-size: 11px;
+  }
+  
+  .filter-group input,
+  .filter-group select {
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+}
